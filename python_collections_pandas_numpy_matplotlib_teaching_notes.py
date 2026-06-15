@@ -500,10 +500,11 @@ plt.plot(days, tea_cups, marker="o")
 plt.title("Tea Cups Consumed During Week")
 plt.xlabel("Day")
 plt.ylabel("Number of Tea Cups")
-plt.grid(True)
+plt.grid(False)
 line_chart_path = OUTPUT_DIR / "tea_cups_line_chart.png"
 plt.savefig(line_chart_path, bbox_inches="tight")
 plt.close()
+plt.show()
 
 print("Line chart saved:", line_chart_path)
 
@@ -513,7 +514,7 @@ print("Line chart saved:", line_chart_path)
 subjects = ["Maths", "Python", "English", "Physics"]
 marks = [78, 92, 81, 74]
 
-plt.figure(figsize=(8, 4))
+plt.figure(figsize=(10, 5))
 plt.bar(subjects, marks)
 plt.title("Subject-wise Marks")
 plt.xlabel("Subjects")
@@ -550,67 +551,66 @@ pause_message()
 
 section("7. PANDAS + VISUALIZATION - Student Results Dashboard Style")
 
-if pd is not None and plt is not None:
-    # Now we combine Pandas and Matplotlib.
-    # Pandas manages the table.
-    # Matplotlib creates charts from the table.
+result_data = {
+    "Name": ["Asha", "Ravi", "Meena", "Kiran", "John", "Divya"],
+    "Branch": ["CSE", "ECE", "CSE", "ME", "EEE", "CSE"],
+    "Marks": [88, 76, 91, 84, 79, 95],
+    "Attendance": [92, 85, 95, 80, 78, 96],
+}
 
-    result_data = {
-        "Name": ["Asha", "Ravi", "Meena", "Kiran", "John", "Divya"],
-        "Branch": ["CSE", "ECE", "CSE", "ME", "EEE", "CSE"],
-        "Marks": [88, 76, 91, 84, 79, 95],
-        "Attendance": [92, 85, 95, 80, 78, 96],
-    }
+results_df = pd.DataFrame(result_data)
 
-    results_df = pd.DataFrame(result_data)
+print("Results DataFrame:")
+print(results_df)
+type(results_df)
+type(result_data)
 
-    print("Results DataFrame:")
-    print(results_df)
+# Basic analysis:
 
-    # Basic analysis:
+print("\nAverage marks:", results_df["Marks"].mean())
+print("Highest marks:", results_df["Marks"].max())
+print("Lowest marks:", results_df["Marks"].min())
 
-    print("\nAverage marks:", results_df["Marks"].mean())
-    print("Highest marks:", results_df["Marks"].max())
-    print("Lowest marks:", results_df["Marks"].min())
+# Grouping:
+# groupby() is used to summarize data category-wise.
+# Example: average marks by branch.
 
-    # Grouping:
-    # groupby() is used to summarize data category-wise.
-    # Example: average marks by branch.
+branch_average = results_df.groupby("Branch")["Marks"].mean()
 
-    branch_average = results_df.groupby("Branch")["Marks"].mean()
 
-    print("\nBranch-wise average marks:")
-    print(branch_average)
+print("\nBranch-wise average marks:")
+print(branch_average)
 
-    # Plot branch-wise average marks.
+# Plot branch-wise average marks.
 
-    plt.figure(figsize=(8, 4))
-    branch_average.plot(kind="bar")
-    plt.title("Branch-wise Average Marks")
-    plt.xlabel("Branch")
-    plt.ylabel("Average Marks")
-    plt.xticks(rotation=0)
-    branch_chart_path = OUTPUT_DIR / "branch_wise_average_marks.png"
-    plt.savefig(branch_chart_path, bbox_inches="tight")
-    plt.close()
+plt.figure(figsize=(8, 4))
+branch_average.plot(kind="bar")
+# plt.plot(branch_average, marker="o", color="red")  # Add line on top of bars
+plt.title("Branch-wise Average Marks")
+plt.xlabel("Branch")
+plt.ylabel("Average Marks")
+plt.xticks(rotation=20)
+branch_chart_path = OUTPUT_DIR / "branch_wise_average_marks.png"
+plt.savefig(branch_chart_path, bbox_inches="tight")
+plt.close()
 
-    print("Branch-wise chart saved:", branch_chart_path)
+print("Branch-wise chart saved:", branch_chart_path)
 
-    # Plot student marks.
+# Plot student marks.
 
-    plt.figure(figsize=(8, 4))
-    plt.plot(results_df["Name"], results_df["Marks"], marker="o")
-    plt.title("Student Marks")
-    plt.xlabel("Student")
-    plt.ylabel("Marks")
-    plt.grid(True)
-    student_marks_path = OUTPUT_DIR / "student_marks_line_chart.png"
-    plt.savefig(student_marks_path, bbox_inches="tight")
-    plt.close()
+plt.figure(figsize=(8, 4))
+plt.plot(results_df["Name"], results_df["Marks"], marker="o")
+plt.title("Student Marks")
+plt.xlabel("Student")
+plt.ylabel("Marks")
+plt.grid(True)
+student_marks_path = OUTPUT_DIR / "student_marks_line_chart.png"
+plt.savefig(student_marks_path, bbox_inches="tight")
+plt.close()
 
-    print("Student marks chart saved:", student_marks_path)
+print("Student marks chart saved:", student_marks_path)
 
-    pause_message()
+pause_message()
 
 
 # -----------------------------------------------------------------------------
